@@ -1,0 +1,553 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #f2f2f2;
+}
+
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  min-height: auto;
+}
+
+.auth-left {
+  flex: 1;
+  background: #000;
+  color: #fff;
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-right {
+  flex: 1;
+  background: #f2f2f2;
+  /* Only grey background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card {
+  width: 420px;
+  padding: 20px 0;
+}
+
+.auth-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  margin-bottom: 10px;
+  border: 1px solid #d1d1d1;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: #fafafa;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  outline: none;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.auth-form button {
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Enabled state */
+.auth-form button:not(:disabled) {
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.auth-form button:not(:disabled):hover {
+  background: #222;
+}
+
+/* Disabled state */
+.auth-form button:disabled {
+  background: #d9d9d9;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  color: red;
+  margin-bottom: 15px;
+}
+
+.auth-success {
+  color: #137333;
+  margin-bottom: 15px;
+}
+
+.auth-helper {
+  font-size: 13px;
+  line-height: 1.35;
+  margin: -4px 0 10px;
+}
+
+.auth-helper-error {
+  color: #b3261e;
+}
+
+.auth-form .auth-link-button {
+  background: transparent;
+  border: 1px solid #000;
+  color: #000;
+}
+
+.auth-form .auth-link-button:not(:disabled):hover {
+  background: #000;
+  color: #fff;
+}
+
+.interest-input-wrapper {
+  margin-bottom: 10px;
+}
+
+.interest-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.interest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.auth-form .interest-chip-remove {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: #000;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.auth-form .interest-chip-remove:not(:disabled):hover {
+  background: #000;
+  color: #fff;
+}
+
+.layout-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* This pushes footer down */
+.layout-content {
+  flex: 1;
+  display: flex;
+}
+
+/* ==============================
+   Custom File Upload
+============================== */
+
+.file-upload-wrapper {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.file-upload-label {
+  display: block;
+  width: 100%;
+  height: 48px;
+  line-height: 48px;
+  padding: 0 16px;
+  border: 1px solid #d1d1d1;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.file-upload-label:hover {
+  border-color: #000;
+  background: #fff;
+}
+
+.file-upload-label input {
+  display: none;
+}
+
+.file-name {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #555;
+}
+
+@media (max-width: 1024px) {
+
+  .auth-wrapper {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .auth-left {
+    padding: 60px 30px;
+    text-align: center;
+  }
+
+  .auth-right {
+    padding: 40px 20px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 500px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .auth-left {
+    padding: 40px 20px;
+    display: none;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+
+  .auth-form input,
+  .auth-form select,
+  .auth-form button {
+    height: 44px;
+    font-size: 13px;
+  }
+}
+
+.auth-container {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ===========================
+   PROCESSING OVERLAY
+=========================== */
+
+.processing-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: fadeInOverlay 0.3s ease-in-out;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.processing-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.wave {
+  fill: none;
+  stroke: white;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 0;
+  animation: flow 2s linear infinite;
+}
+
+.wave1 {
+  opacity: 0.7;
+}
+
+.wave2 {
+  opacity: 0.5;
+  animation-delay: 0.3s;
+}
+
+.wave3 {
+  opacity: 0.3;
+  animation-delay: 0.6s;
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+
+.processing-text {
+  position: relative;
+  font-size: 18px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: white;
+  z-index: 10;
+  animation: pulseText 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseText {
+  0% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.otp-btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===========================
+   FORMAL AUTH PALETTE
+=========================== */
+
+body,
+.auth-right {
+  background: var(--app-bg);
+  color: var(--app-ink);
+}
+
+.auth-left {
+  background: var(--app-primary);
+  color: var(--app-surface);
+}
+
+.auth-left-content h1,
+.auth-left-content p,
+.auth-title {
+  letter-spacing: 0;
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  padding: 28px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  box-shadow: var(--app-shadow-soft);
+}
+
+.auth-form input,
+.auth-form select,
+.file-upload-label {
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-surface-muted);
+  color: var(--app-ink);
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: var(--app-primary);
+  background: var(--app-surface);
+  box-shadow: var(--app-focus);
+}
+
+.file-upload-label:hover {
+  border-color: var(--app-primary);
+  background: var(--app-surface);
+}
+
+.auth-form button:not(:disabled) {
+  background: var(--app-primary);
+  color: var(--app-surface);
+}
+
+.auth-form button:not(:disabled):hover {
+  background: var(--app-primary-hover);
+}
+
+.auth-form button:disabled {
+  background: var(--app-border);
+  color: var(--app-muted);
+}
+
+.auth-form button + button {
+  border: 1px solid var(--app-primary);
+  color: var(--app-primary);
+  border-radius: 6px;
+}
+
+.auth-form button + button:hover:not(:disabled) {
+  background: var(--app-primary);
+  color: var(--app-surface);
+}
+
+.auth-error {
+  color: var(--app-primary);
+  padding: 10px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-surface-muted);
+}
+
+.processing-overlay {
+  background: rgba(16, 24, 40, 0.92);
+}
+
+.processing-text {
+  color: var(--app-surface);
+}
+
+.candidate-loader {
+  background: var(--app-border);
+}
+
+.candidate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(18, 53, 91, 0.12), transparent);
+}
+
+.otp-subtext,
+.file-name {
+  color: var(--app-muted);
+}
+
+.mobile-network-loader {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =========================
+   Candidate Loader
+========================= */
+
+.candidate-loader {
+  height: 45px;
+  width: 100%;
+  background: #eee;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.candidate-shimmer {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.08),
+    transparent
+  );
+  animation: shimmerMove 1.2s infinite;
+}
+
+@keyframes shimmerMove {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+/* ===========================
+   OTP SPECIFIC STYLING
+=========================== */
+
+.otp-subtext {
+  font-size: 13px;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #555;
+}
+
+.auth-form button + button {
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid #000;
+  color: #000;
+}
+
+.auth-form button + button:hover:not(:disabled) {
+  background: #000;
+  color: #fff;
+}
+
+.otp-btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-form .interest-chip-remove,
+.auth-form .interest-chip-remove:not(:disabled) {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: #000;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.auth-form .interest-chip-remove:not(:disabled):hover {
+  background: #000;
+  color: #fff;
+}

@@ -1,0 +1,72 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isProfessor() {
+      return isSignedIn() && userDoc().data.role == "professor";
+    }
+
+    function isStudent() {
+      return isSignedIn() && userDoc().data.role == "student";
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.isAdmin == true;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if request.auth.uid == userId;
+    }
+
+    match /events/{eventId} {
+      allow read: if isSignedIn();
+    }
+
+    match /projects/{projectId} {
+      allow read: if isSignedIn() && (!isStudent() || resource.data.publishingStatus == "approved");
+      allow create: if isProfessor() 
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.publishingStatus == "pending";
+      allow update: if (isProfessor() 
+        && resource.data.createdBy == request.auth.uid 
+        && request.resource.data.get('publishingStatus', 'pending') == resource.data.get('publishingStatus', 'pending')) 
+        || isAdmin();
+      allow delete: if isProfessor() && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /applications/{applicationId} {
+      // Professors can read all applications
+      // Students can read only their own applications
+      allow read: if isSignedIn()
+        && (isProfessor() 
+          || request.auth.uid == resource.data.studentId
+          || request.auth.uid == resource.data.professorId);
+      
+      // Students create applications for themselves
+      allow create: if isStudent()
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.professorId != null;
+      
+      // Both can update
+      allow update: if isSignedIn()
+        && (request.auth.uid == resource.data.studentId
+          || request.auth.uid == resource.data.professorId);
+
+      match /messages/{messageId} {
+        allow read, create: if isSignedIn()
+          && (request.auth.uid == get(/databases/$(database)/documents/applications/$(applicationId)).data.studentId
+            || request.auth.uid == get(/databases/$(database)/documents/applications/$(applicationId)).data.professorId);
+      }
+    }
+  }
+}
